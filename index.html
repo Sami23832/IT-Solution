@@ -1,127 +1,882 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>IT Solutions</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Solutions | Professional Technology Services</title>
+  <meta name="description" content="IT Solutions — Custom software, cybersecurity, cloud infrastructure, corporate identity, and 24/7 IT support." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ============================================================
+       CSS VARIABLES
+    ============================================================ */
+    :root {
+      --primary:      #1a73e8;
+      --primary-dark: #0d47a1;
+      --accent:       #34a853;
+      --accent-light: #81c784;
+      --dark:         #1c1c2e;
+      --gray:         #5f6368;
+      --light:        #f8f9fa;
+      --light-gray:   #e8eaed;
+      --white:        #ffffff;
+      --shadow-sm:    0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:    0 6px 24px rgba(0,0,0,.13);
+      --shadow-lg:    0 14px 44px rgba(0,0,0,.18);
+      --radius:       12px;
+      --transition:   all .3s ease;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:var(--light); color:var(--dark); line-height:1.7; }
+    a { text-decoration:none; color:inherit; transition:var(--transition); }
+    img { max-width:100%; height:auto; display:block; }
+    ul { list-style:none; }
+    h1,h2,h3,h4 { line-height:1.25; margin-bottom:.5em; }
+    h1 { font-size:clamp(2rem,5vw,3.2rem); }
+    h2 { font-size:clamp(1.6rem,3.5vw,2.4rem); }
+    h3 { font-size:1.2rem; }
+    p  { color:var(--gray); margin-bottom:1em; }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .container { width:90%; max-width:1200px; margin:0 auto; padding:0 20px; }
+    section { padding:90px 0; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display:inline-block; padding:13px 32px; border-radius:50px;
+      font-weight:700; font-size:.95rem; cursor:pointer; border:none;
+      transition:var(--transition); letter-spacing:.3px;
+    }
+    .btn-primary {
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:var(--white); box-shadow:0 4px 16px rgba(26,115,232,.35);
+    }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(26,115,232,.45); }
+    .btn-outline { background:transparent; color:var(--white); border:2px solid rgba(255,255,255,.8); }
+    .btn-outline:hover { background:var(--white); color:var(--primary); }
+
+    /* ============================================================
+       SECTION TITLE
+    ============================================================ */
+    .section-title { text-align:center; margin-bottom:60px; }
+    .section-title h2 { color:var(--dark); position:relative; display:inline-block; padding-bottom:16px; }
+    .section-title h2::after {
+      content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+      width:70px; height:4px;
+      background:linear-gradient(to right,var(--primary),var(--accent));
+      border-radius:2px;
+    }
+    .section-title p { color:var(--gray); font-size:1.05rem; margin-top:10px; }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header {
+      background:linear-gradient(135deg,#0d1b3e 0%,#1c1c2e 100%);
+      position:sticky; top:0; z-index:1000;
+      box-shadow:0 4px 20px rgba(0,0,0,.25);
+    }
+    .header-inner {
+      display:flex; align-items:center; justify-content:space-between; padding:15px 0;
+    }
+    .logo-wrap { display:flex; align-items:center; gap:12px; }
+    .logo-wrap img { width:46px; height:46px; border-radius:10px; object-fit:cover; }
+    .brand { font-size:1.45rem; font-weight:800; color:var(--white); letter-spacing:.5px; }
+    .brand span { color:var(--accent); }
+    nav ul { display:flex; gap:4px; }
+    nav ul li a {
+      color:rgba(255,255,255,.82); font-weight:600; font-size:.92rem;
+      padding:8px 14px; border-radius:7px; transition:var(--transition);
+    }
+    nav ul li a:hover, nav ul li a.active {
+      background:rgba(255,255,255,.13); color:var(--white);
+    }
+    .mobile-toggle {
+      display:none; background:none; border:none;
+      color:var(--white); font-size:1.5rem; cursor:pointer;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      background:
+        linear-gradient(rgba(13,27,62,.85),rgba(28,28,46,.92)),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80')
+        center/cover no-repeat;
+      color:var(--white); text-align:center; padding:140px 20px 120px;
+    }
+    .hero h1 { color:var(--white); margin-bottom:22px; }
+    .hero .sub { color:rgba(255,255,255,.82); font-size:1.15rem; max-width:700px; margin:0 auto 40px; }
+    .hero-btns { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+    /* stats bar */
+    .stats-bar {
+      background:var(--white); padding:36px 0;
+      box-shadow:var(--shadow-md);
+    }
+    .stats-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:20px; text-align:center;
+    }
+    .stat-item h3 { font-size:2.2rem; color:var(--primary); margin-bottom:4px; }
+    .stat-item p  { color:var(--gray); font-size:.9rem; margin:0; }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    .services-section { background:var(--white); }
+    .services-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px;
+    }
+    .service-card {
+      background:var(--light); border-radius:var(--radius); padding:36px 28px;
+      text-align:center; border-top:4px solid var(--primary);
+      box-shadow:var(--shadow-sm); transition:var(--transition);
+    }
+    .service-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-md); border-top-color:var(--accent); }
+    .service-card .icon { font-size:2.4rem; color:var(--primary); margin-bottom:18px; }
+    .service-card h3 { color:var(--dark); }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    .about-section { background:var(--light); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .about-img { border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-lg); }
+    .about-img img { width:100%; height:400px; object-fit:cover; }
+    .about-text h2 { color:var(--dark); }
+    .highlight { display:flex; gap:12px; align-items:flex-start; margin-bottom:14px; }
+    .highlight i { color:var(--accent); margin-top:4px; flex-shrink:0; }
+    .highlight p { margin:0; }
+
+    /* ============================================================
+       COMPANY PROFILE
+    ============================================================ */
+    .profile-section { background:var(--white); }
+    .profile-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; }
+    .profile-card {
+      background:var(--light); border-radius:var(--radius); padding:28px;
+      border-left:5px solid var(--primary); box-shadow:var(--shadow-sm); transition:var(--transition);
+    }
+    .profile-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-md); }
+    .profile-card h3 { color:var(--primary-dark); display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .profile-card h3 i { color:var(--accent); }
+    .profile-card img { border-radius:8px; margin-top:10px; width:100%; }
+    .profile-card ul { padding-left:18px; list-style:disc; }
+    .profile-card ul li { color:var(--gray); margin-bottom:6px; font-size:.95rem; }
+
+    /* ============================================================
+       LOGO DESIGN
+    ============================================================ */
+    .logo-section { background:var(--light); }
+    .logo-showcase { display:flex; flex-wrap:wrap; gap:50px; align-items:center; justify-content:center; }
+    .logo-display { text-align:center; }
+    .logo-box {
+      width:190px; height:190px;
+      background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+      border-radius:22px; margin:0 auto 20px;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:var(--shadow-lg); overflow:hidden; position:relative;
+    }
+    .logo-box img { width:100%; height:100%; object-fit:contain; border-radius:22px; }
+    .logo-box::after {
+      content:''; position:absolute; bottom:14px; right:14px;
+      width:34px; height:34px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-light));
+      border-radius:8px; pointer-events:none;
+    }
+    .color-palette { display:flex; gap:16px; flex-wrap:wrap; margin-top:18px; align-items:flex-end; }
+    .color-swatch {
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+    }
+    .color-swatch .swatch-box {
+      width:80px; height:80px; border-radius:12px;
+      box-shadow:0 4px 14px rgba(0,0,0,.22);
+      border:3px solid rgba(255,255,255,.6);
+      transition:transform .25s ease, box-shadow .25s ease;
+      cursor:default;
+    }
+    .color-swatch .swatch-box:hover {
+      transform:translateY(-5px) scale(1.07);
+      box-shadow:0 10px 28px rgba(0,0,0,.28);
+    }
+    .color-swatch .swatch-label {
+      font-size:.72rem; font-weight:700; color:var(--dark);
+      background:var(--white); border:1px solid var(--light-gray);
+      border-radius:5px; padding:3px 7px;
+      box-shadow:var(--shadow-sm); letter-spacing:.3px;
+    }
+    .color-swatch .swatch-name {
+      font-size:.7rem; color:var(--gray); text-align:center;
+    }
+
+    /* ============================================================
+       ID & BUSINESS CARDS
+    ============================================================ */
+    .cards-section { background:var(--white); }
+    .cards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:36px; }
+    .card-wrap {
+      background:var(--light); border-radius:var(--radius); padding:30px;
+      box-shadow:var(--shadow-md); text-align:center; transition:var(--transition);
+    }
+    .card-wrap:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+    .card-wrap h3 { color:var(--dark); margin-bottom:18px; }
+    .card-wrap img { border-radius:10px; box-shadow:var(--shadow-sm); width:100%; }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    .why-section {
+      background:linear-gradient(135deg,var(--primary-dark),#1a2a6c);
+      color:var(--white);
+    }
+    .why-section .section-title h2 { color:var(--white); }
+    .why-section .section-title h2::after { background:linear-gradient(to right,var(--accent),var(--accent-light)); }
+    .why-section .section-title p { color:rgba(255,255,255,.75); }
+    .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:24px; }
+    .why-card {
+      background:rgba(255,255,255,.1); border-radius:var(--radius); padding:30px 24px;
+      text-align:center; backdrop-filter:blur(6px);
+      border:1px solid rgba(255,255,255,.15); transition:var(--transition);
+    }
+    .why-card:hover { background:rgba(255,255,255,.18); transform:translateY(-5px); }
+    .why-card i { font-size:2rem; color:var(--accent-light); margin-bottom:14px; }
+    .why-card h3 { color:var(--white); }
+    .why-card p  { color:rgba(255,255,255,.75); margin:0; }
+
+    /* ============================================================
+       PROJECTS
+    ============================================================ */
+    .projects-section { background:var(--light); }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    .contact-section { background:var(--white); }
+    .contact-grid {
+      display:grid; grid-template-columns:1fr 1.5fr; gap:50px;
+      background:var(--light); border-radius:var(--radius); padding:50px;
+      box-shadow:var(--shadow-md);
+    }
+    .contact-info h3 { color:var(--dark); margin-bottom:14px; }
+    .contact-item { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+    .ci-icon {
+      width:46px; height:46px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      color:var(--white); font-size:1rem; flex-shrink:0;
+    }
+    .contact-item span { color:var(--gray); font-size:.95rem; }
+    .contact-form .form-group { margin-bottom:16px; }
+    .contact-form input,
+    .contact-form textarea {
+      width:100%; padding:14px 16px;
+      border:1.5px solid var(--light-gray); border-radius:8px;
+      font-size:.95rem; font-family:inherit; transition:var(--transition);
+      background:var(--white);
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline:none; border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(26,115,232,.12);
+    }
+    .contact-form textarea { height:140px; resize:vertical; }
+    .contact-form .btn-primary { width:100%; font-size:1rem; border-radius:8px; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer { background:var(--dark); color:rgba(255,255,255,.8); padding:64px 0 24px; }
+    .footer-grid {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;
+    }
+    .footer-brand .brand { font-size:1.5rem; font-weight:800; color:var(--white); }
+    .footer-brand .brand span { color:var(--accent); }
+    .footer-brand p { color:rgba(255,255,255,.55); margin-top:12px; font-size:.9rem; }
+    .footer-col h4 { color:var(--white); font-size:1rem; margin-bottom:18px; }
+    .footer-col ul li { margin-bottom:10px; }
+    .footer-col ul li a { color:rgba(255,255,255,.55); font-size:.9rem; }
+    .footer-col ul li a:hover { color:var(--accent); }
+    .social-links { display:flex; gap:12px; margin-top:20px; }
+    .social-links a {
+      width:38px; height:38px; background:rgba(255,255,255,.1);
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      color:var(--white); font-size:.9rem; transition:var(--transition);
+    }
+    .social-links a:hover { background:var(--primary); transform:translateY(-3px); }
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,.1); padding-top:24px;
+      text-align:center; font-size:.85rem; color:rgba(255,255,255,.4);
+    }
+
+    /* ============================================================
+       SCROLL TO TOP
+    ============================================================ */
+    #scrollTop {
+      position:fixed; bottom:28px; right:28px;
+      width:46px; height:46px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:var(--white); border:none; border-radius:50%;
+      font-size:1.1rem; cursor:pointer; box-shadow:var(--shadow-md);
+      display:none; align-items:center; justify-content:center;
+      transition:var(--transition); z-index:999;
+    }
+    #scrollTop:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+    #scrollTop.show { display:flex; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width:992px) {
+      .about-grid { grid-template-columns:1fr; }
+      .about-img { order:-1; }
+      .contact-grid { grid-template-columns:1fr; padding:36px 28px; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:768px) {
+      section { padding:64px 0; }
+      nav ul {
+        position:fixed; top:76px; left:-100%; flex-direction:column;
+        background:#0d1b3e; width:100%; padding:20px 0;
+        transition:var(--transition); box-shadow:var(--shadow-md);
+      }
+      nav ul.open { left:0; }
+      nav ul li a { padding:13px 28px; border-radius:0; }
+      .mobile-toggle { display:block; }
+      .hero-btns { flex-direction:column; align-items:center; }
+      .footer-grid { grid-template-columns:1fr; }
+      .logo-showcase { flex-direction:column; }
+    }
+    @media (max-width:480px) {
+      .contact-grid { padding:24px 18px; }
+      .stats-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-<!-- Header -->
+<!-- ===================================================
+     HEADER
+=================================================== -->
 <header>
-    <div class="container">
-        <h1>IT Solutions</h1>
-        <nav>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Services</a></li>
-                <li><a href="#">Portfolio</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </nav>
+  <div class="container header-inner">
+    <div class="logo-wrap">
+      <img src="smoll logo.png" alt="IT Solutions Logo" />
+      <span class="brand">IT<span>Solutions</span></span>
     </div>
+    <button class="mobile-toggle" id="menuToggle" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="#home"     class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#profile">Company Profile</a></li>
+        <li><a href="#logo">Logo &amp; Brand</a></li>
+        <li><a href="#cards">ID Cards</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<!-- Hero Section -->
-<section class="hero">
-    <div class="container">
-        <h2>Professional IT Services</h2>
-        <p>We provide reliable and innovative IT solutions for businesses and individuals.</p>
-        <a href="#" class="btn">Get Started</a>
+<!-- ===================================================
+     HERO
+=================================================== -->
+<section class="hero" id="home">
+  <div class="container">
+    <h1>Professional IT Solutions<br>for Modern Businesses</h1>
+    <p class="sub">We deliver reliable, innovative, and scalable technology solutions that drive growth, enhance efficiency, and secure your digital assets — all under one roof.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn btn-primary"><i class="fas fa-rocket" style="margin-right:8px;"></i>Explore Services</a>
+      <a href="#contact"  class="btn btn-outline"><i class="fas fa-envelope" style="margin-right:8px;"></i>Get in Touch</a>
     </div>
-    </section>
-    <section class="card company-profile">
-            <h2>1. Company Profile</h2>
-            <div class="profile-content">
-                <div>
-                    <div class="profile-section">
-                        <h3>Company Name</h3>
-                        <p><strong>IT Solutions</strong> - A name that clearly communicates our focus on providing comprehensive technology answers for modern businesses.</p>
-                    </div>
-                    
-                    <div class="profile-section">
-                        <h3>Mission Statement</h3>
-                        <p>To empower businesses with innovative, reliable, and scalable technology solutions that drive growth, enhance efficiency, and secure digital assets.</p>
-                    </div>
-                    
-                    <div class="profile-section">
-                        <h3>Vision Statement</h3>
-                        <p>To become the most trusted partner for digital transformation, recognized for excellence in delivering cutting-edge IT services that shape the future of business technology.</p>
-                    </div>
-                </div>
-                
-                <div>
-                    <div class="profile-section">
-                        <h3>Products & Services</h3>
-                        <ul>
-                            <li>Custom Software Development</li>
-                            <li>Cybersecurity Solutions</li>
-                            <li>Cloud Infrastructure & Migration</li>
-                            <li>IT Consulting & Strategy</li>
-                            <li>Network Design & Implementation</li>
-                            <li>24/7 Technical Support & Managed Services</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="profile-section">
-                        <h3>Target Market</h3>
-                        <p>Our primary customers are small to medium-sized businesses (SMBs) across various industries seeking to optimize their technology infrastructure. We also serve enterprise clients with specialized IT needs and startups looking for scalable technology foundations.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-<!-- About Section -->
-<section class="about container">
-    <h2>About Us</h2>
-    <p>
-        IT Solutions is a professional technology company providing software development,
-        website design, IT consulting, and technical support services.
-    </p>
+  </div>
 </section>
 
-<!-- Services Section -->
-<section class="services">
-    <div class="container">
-        <h2>Our Services</h2>
-
-        <div class="service-box">
-            <h3>Web Development</h3>
-            <p>Professional and responsive websites.</p>
-        </div>
-
-        <div class="service-box">
-            <h3>Software Development</h3>
-            <p>Custom software solutions for businesses.</p>
-        </div>
-
-        <div class="service-box">
-            <h3>IT Support</h3>
-            <p>Reliable technical support and consulting.</p>
-        </div>
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><h3>500+</h3><p>Projects Delivered</p></div>
+      <div class="stat-item"><h3>10+</h3><p>Years Experience</p></div>
+      <div class="stat-item"><h3>200+</h3><p>Happy Clients</p></div>
+      <div class="stat-item"><h3>24/7</h3><p>IT Support</p></div>
     </div>
-</section>
-<section class="contact">
-    <div class="container">
-        <h2>Contact Us</h2>
-        <p>If you have any questions or need our services, feel free to contact us.</p>
-        <form class="contact-form">
-            <input type="text" placeholder="Your Name" required>
-            <input type="email" placeholder="Your Email" required>
-            <input type="tel" placeholder="Your Phone" required>
-            <textarea placeholder="Send Message" rows="5" required></textarea>
-            <button type="submit">Send Message</button>
+  </div>
+</div>
 
+<!-- ===================================================
+     SERVICES
+=================================================== -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>End-to-end technology solutions tailored to your business needs</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Web Development</h3>
+        <p>Responsive, fast, and accessible websites built with modern frameworks and best practices.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-code"></i></div>
+        <h3>Software Development</h3>
+        <p>Custom software solutions designed around your workflows and business goals.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Cybersecurity</h3>
+        <p>Protect your data and infrastructure with advanced threat detection and risk management.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-cloud"></i></div>
+        <h3>Cloud Solutions</h3>
+        <p>Seamless cloud migration, infrastructure setup, and ongoing management services.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Network Infrastructure</h3>
+        <p>Scalable and secure network design, implementation, and maintenance for all business sizes.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-database"></i></div>
+        <h3>Data Management</h3>
+        <p>Secure data storage, backup solutions, and analytics to drive informed decisions.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-headset"></i></div>
+        <h3>24/7 IT Support</h3>
+        <p>Round-the-clock helpdesk and managed services to keep your systems running smoothly.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <h3>IT Consulting</h3>
+        <p>Strategic technology roadmaps, digital transformation planning, and vendor guidance.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-print"></i></div>
+        <h3>Corporate Identity</h3>
+        <p>Logo design, business cards, employee ID cards, and complete branding packages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     ABOUT
+=================================================== -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="IT Solutions team at work" />
+      </div>
+      <div class="about-text">
+        <div class="section-title" style="text-align:left; margin-bottom:28px;">
+          <h2>Your Trusted IT Partner</h2>
+        </div>
+        <p>IT Solutions is a professional technology company dedicated to empowering businesses with innovative, reliable, and scalable IT services. We combine deep technical expertise with a client-first mindset to deliver results that matter.</p>
+        <p>We believe in building long-term partnerships with our clients, understanding their unique challenges, and providing tailored solutions that align with their business goals.</p>
+        <div class="highlight"><i class="fas fa-check-circle"></i><p>Over a decade of experience serving SMBs and enterprises</p></div>
+        <div class="highlight"><i class="fas fa-check-circle"></i><p>Certified professionals across all major technology domains</p></div>
+        <div class="highlight"><i class="fas fa-check-circle"></i><p>Tailored solutions aligned with your unique business goals</p></div>
+        <div class="highlight"><i class="fas fa-check-circle"></i><p>Transparent pricing with no hidden fees</p></div>
+        <a href="#contact" class="btn btn-primary" style="margin-top:26px;">Work With Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     COMPANY PROFILE
+=================================================== -->
+<section class="profile-section" id="profile">
+  <div class="container">
+    <div class="section-title">
+      <h2>Company Profile</h2>
+      <p>Who we are, what we stand for, and who we serve</p>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <h3><i class="fas fa-signature"></i> Company Name</h3>
+        <img src="logo.png" alt="IT Solutions Logo" />
+        <p style="margin-top:12px;"><strong>IT Solutions</strong> — a name that clearly communicates our focus on providing comprehensive technology answers for modern businesses.</p>
+      </div>
+      <div class="profile-card">
+        <h3><i class="fas fa-bullseye"></i> Mission</h3>
+        <img src="mission.png" alt="Mission Statement" />
+        <p style="margin-top:12px;">To empower businesses with innovative, reliable, and scalable technology solutions that drive growth and secure digital assets.</p>
+      </div>
+      <div class="profile-card">
+        <h3><i class="fas fa-eye"></i> Vision</h3>
+        <img src="vision1.png" alt="Vision Statement" />
+        <p style="margin-top:12px;">To become the most trusted partner for digital transformation, recognized for excellence in cutting-edge IT services.</p>
+      </div>
+      <div class="profile-card">
+        <h3><i class="fas fa-cogs"></i> Products &amp; Services</h3>
+        <img src="sersices.png" alt="Services" />
+        <ul style="margin-top:12px;">
+          <li>Custom Software Development</li>
+          <li>Cybersecurity Solutions</li>
+          <li>Cloud Infrastructure &amp; Migration</li>
+          <li>IT Consulting &amp; Strategy</li>
+          <li>Network Design &amp; Implementation</li>
+          <li>24/7 Technical Support</li>
+        </ul>
+      </div>
+      <div class="profile-card">
+        <h3><i class="fas fa-users"></i> Target Market</h3>
+        <img src="market.png" alt="Target Market" />
+        <p style="margin-top:12px;">Small to medium-sized businesses, enterprise clients with specialized IT needs, and startups seeking scalable technology foundations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     LOGO DESIGN
+=================================================== -->
+<section class="logo-section" id="logo">
+  <div class="container">
+    <div class="section-title">
+      <h2>Logo &amp; Brand Identity</h2>
+      <p>Our visual identity — built on trust, innovation, and growth</p>
+    </div>
+    <div class="logo-showcase">
+      <div class="logo-display">
+        <div class="logo-box">
+          <img src="logo it.png" alt="IT Solutions Primary Logo" />
+        </div>
+        <h3>Primary Logo</h3>
+        <p style="color:var(--gray); font-size:.9rem; margin-top:6px;">Full-color version for digital and print use</p>
+      </div>
+      <div style="flex:1; min-width:280px; max-width:520px;">
+        <h3 style="color:var(--dark); margin-bottom:12px;">Design Concept</h3>
+        <p>The IT Solutions logo integrates technology and business growth. The geometric monogram in the deep-blue square symbolizes stability and trust, while the green accent represents innovation and forward momentum.</p>
+        <h3 style="color:var(--dark); margin:22px 0 12px;">Color Palette</h3>
+        <div class="color-palette">
+          <div class="color-swatch">
+            <div class="swatch-box" style="background:#0d47a1;"></div>
+            <span class="swatch-label">#0D47A1</span>
+            <span class="swatch-name">Primary Dark</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-box" style="background:#1a73e8;"></div>
+            <span class="swatch-label">#1A73E8</span>
+            <span class="swatch-name">Primary Blue</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-box" style="background:#34a853;"></div>
+            <span class="swatch-label">#34A853</span>
+            <span class="swatch-name">Accent Green</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-box" style="background:#1c1c2e;"></div>
+            <span class="swatch-label">#1C1C2E</span>
+            <span class="swatch-name">Dark</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-box" style="background:#f8f9fa; border:2px solid #dee2e6;"></div>
+            <span class="swatch-label" style="color:#333;">#F8F9FA</span>
+            <span class="swatch-name">Light BG</span>
+          </div>
+        </div>
+        <p style="margin-top:16px;">Blue tones convey reliability and trustworthiness; the green accent symbolizes growth and innovation — core values of IT Solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     ID & BUSINESS CARDS
+=================================================== -->
+<section class="cards-section" id="cards">
+  <div class="container">
+    <div class="section-title">
+      <h2>Corporate Identification</h2>
+      <p>Professional ID cards and business cards for our team</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card-wrap">
+        <h3><i class="fas fa-id-card" style="color:var(--primary); margin-right:8px;"></i>Business Card</h3>
+        <img src="bussines cars.png" alt="IT Solutions Business Card" />
+      </div>
+      <div class="card-wrap">
+        <h3><i class="fas fa-address-card" style="color:var(--primary); margin-right:8px;"></i>Employee ID Card</h3>
+        <img src="id card.png" alt="IT Solutions Employee ID Card" />
+      </div>
+      <div class="card-wrap">
+        <h3><i class="fas fa-user-tie" style="color:var(--primary); margin-right:8px;"></i>Employee Name Badge</h3>
+        <img src="employ id.png" alt="Employee Name Badge" />
+      </div>
+      <div class="card-wrap">
+        <h3><i class="fas fa-building" style="color:var(--primary); margin-right:8px;"></i>Company Name Card</h3>
+        <img src="name.png" alt="Company Name Card" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     WHY CHOOSE US
+=================================================== -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Why Choose Us</h2>
+      <p>What sets IT Solutions apart from the rest</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <i class="fas fa-award"></i>
+        <h3>Proven Expertise</h3>
+        <p>Certified professionals with hands-on experience across all major IT domains.</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-dollar-sign"></i>
+        <h3>Affordable Pricing</h3>
+        <p>Scalable solutions that fit your budget without compromising on quality.</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-clock"></i>
+        <h3>24/7 Availability</h3>
+        <p>Our support team is always on standby to resolve issues fast.</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-handshake"></i>
+        <h3>Client-First Approach</h3>
+        <p>We listen, understand, and deliver solutions built around your goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     RECENT PROJECTS
+=================================================== -->
+<section class="projects-section" id="projects">
+  <div class="container">
+    <div class="section-title">
+      <h2>Recent Projects</h2>
+      <p>Some of our successful IT implementations</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-hospital"></i></div>
+        <h3>Healthcare Portal</h3>
+        <p>Built a secure patient management system with cloud backup and HIPAA-compliant data handling.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-store"></i></div>
+        <h3>E-Commerce Platform</h3>
+        <p>Developed a scalable online store with integrated payment gateway and inventory management.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-university"></i></div>
+        <h3>School Management System</h3>
+        <p>Delivered a full-featured school ERP covering admissions, grades, attendance, and communication.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-lock"></i></div>
+        <h3>Network Security Audit</h3>
+        <p>Conducted a comprehensive security audit and implemented firewall and intrusion detection systems.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-cloud-upload-alt"></i></div>
+        <h3>Cloud Migration</h3>
+        <p>Migrated a mid-size enterprise's on-premise infrastructure to AWS with zero downtime.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3>Mobile App Development</h3>
+        <p>Designed and launched a cross-platform mobile app for a logistics company with real-time tracking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     CONTACT
+=================================================== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>Have a project in mind? Let's talk — free consultation available.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>We'd love to hear from you. Reach out using the details below or send us a message directly.</p>
+        <div class="contact-item">
+          <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <span>Addis Ababa, Ethiopia</span>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon"><i class="fas fa-phone"></i></div>
+          <span>+251 929 821 566</span>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+          <span>info@itsolutions.com</span>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon"><i class="fas fa-globe"></i></div>
+          <span>www.itsolutions.com</span>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon"><i class="fas fa-clock"></i></div>
+          <span>Mon – Fri: 8:00 AM – 6:00 PM</span>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form>
+          <div class="form-group">
+            <input type="text" placeholder="Your Full Name" required />
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email Address" required />
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Your Phone Number" />
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Subject / Service Needed" />
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Send Message <i class="fas fa-paper-plane" style="margin-left:8px;"></i>
+          </button>
         </form>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- Footer -->
+<!-- ===================================================
+     FOOTER
+=================================================== -->
 <footer>
-    <p>&copy; 2025 IT Solutions. All Rights Reserved.</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">IT<span>Solutions</span></div>
+        <p>Empowering businesses with innovative, reliable, and scalable technology solutions since 2010.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#profile">Company Profile</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">Cybersecurity</a></li>
+          <li><a href="#services">Cloud Solutions</a></li>
+          <li><a href="#services">IT Support</a></li>
+          <li><a href="#services">Data Management</a></li>
+          <li><a href="#services">IT Consulting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#"><i class="fas fa-map-marker-alt" style="margin-right:6px; color:var(--accent);"></i>Addis Ababa, Ethiopia</a></li>
+          <li><a href="tel:+251929821566"><i class="fas fa-phone" style="margin-right:6px; color:var(--accent);"></i>+251 929 821 566</a></li>
+          <li><a href="mailto:info@itsolutions.com"><i class="fas fa-envelope" style="margin-right:6px; color:var(--accent);"></i>info@itsolutions.com</a></li>
+          <li><a href="#"><i class="fas fa-globe" style="margin-right:6px; color:var(--accent);"></i>www.itsolutions.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 IT Solutions. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color:#e74c3c;"></i> in Ethiopia</p>
+    </div>
+  </div>
 </footer>
 
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- ===================================================
+     JAVASCRIPT
+=================================================== -->
+<script>
+  // Mobile nav toggle
+  const toggle = document.getElementById('menuToggle');
+  const menu   = document.getElementById('navMenu');
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('open');
+    toggle.innerHTML = menu.classList.contains('open')
+      ? '<i class="fas fa-times"></i>'
+      : '<i class="fas fa-bars"></i>';
+  });
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      toggle.innerHTML = '<i class="fas fa-bars"></i>';
+    });
+  });
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 110) current = s.id; });
+    menu.querySelectorAll('a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+
+    // Scroll-to-top button
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // Scroll to top
+  document.getElementById('scrollTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Contact form submit
+  document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    btn.innerHTML = '<i class="fas fa-check" style="margin-right:8px;"></i>Message Sent!';
+    btn.style.background = 'linear-gradient(135deg,#34a853,#1e7e34)';
+    setTimeout(() => {
+      btn.innerHTML = 'Send Message <i class="fas fa-paper-plane" style="margin-left:8px;"></i>';
+      btn.style.background = '';
+      this.reset();
+    }, 3000);
+  });
+</script>
 </body>
 </html>
